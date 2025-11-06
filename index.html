@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EAD - Adaptabilidade, Criatividade e Inovação</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Carrega a fonte Inter do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS da Galeria (lightGallery) - Versão 2.7.1 -->
+    
+    <style>
+        /* Define a fonte Inter como padrão */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Container responsivo para vídeos do YouTube */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Proporção 16:9 */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #f0f0f0;
+            border-radius: 0.75rem; /* rounded-xl */
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 0.75rem; /* rounded-xl */
+        }
+
+        /* Suaviza a rolagem e adiciona espaço para o menu fixo */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; /* Ajuste conforme a altura do seu menu */
+        }
+
+        /* Adiciona um cursor de zoom para a imagem da galeria */
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 leading-relaxed">
+
+    <!-- Tela de Senha (Overlay) -->
+    <div id="password-overlay" class="fixed top-0 left-0 w-full h-full flex items-center justify-center z-50 p-4" style="background-image: url('https://i.imgur.com/5rphsK5.jpeg'); background-size: cover; background-position: center;">
+        
+        <div class="bg-white/15 backdrop-blur-sm p-8 md:p-12 rounded-2xl shadow-2xl max-w-md w-full text-center">
+            
+            <h1 class="text-xl md:text-2xl font-bold text-gray-900">Especialização em Liderança e Gestão em Saúde</h1>
+            <h2 class="text-lg md:text-xl font-semibold text-blue-700 mt-3">Adaptabilidade, Criatividade e Inovação</h2>
+            <p class="text-sm font-medium text-gray-600 mt-2">Escola de Saúde Pública de Florianópolis</p>
+
+            <hr class="my-6 border-gray-200">
+
+            <p class="text-sm text-gray-700 font-medium">Conteúdo restrito aos alunos regularmente matriculados no curso.</p>
+            <p class="text-base text-gray-800 mt-4">Por favor, insira a senha para acessar esta aula:</p>
+
+            <div class="mt-6">
+                <input type="password" id="password-input" class="w-full p-3 border border-gray-300 rounded-lg text-center text-lg tracking-widest focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="•••••">
+            </div>
+
+            <button id="login-button" class="w-full bg-blue-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-blue-700 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 mt-6">
+                Entrar
+            </button>
+
+            <p id="error-message" class="text-red-600 text-sm mt-3 font-medium hidden">
+                Senha incorreta. Tente novamente.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Conteúdo Principal do Site (Oculto por padrão) -->
+    <div id="main-content" class="hidden">
+
+        <!-- Cabeçalho Principal -->
+        <header class="text-white p-8 md:p-12 shadow-lg" style="background-image: linear-gradient(to right, rgba(29, 78, 216, 0.9), rgba(20, 184, 166, 0.9)), url('https://i.imgur.com/5rphsK5.jpeg'); background-size: cover; background-position: center;">
+            <div class="container mx-auto max-w-5xl">
+                <p class="text-sm md:text-base font-medium opacity-90">Escola de Saúde Pública de Florianópolis</p>
+                <h1 class="text-3xl md:text-5xl font-bold mt-3">Adaptabilidade, criatividade e inovação</h1>
+                <h2 class="text-lg md:text-xl font-semibold mt-2">Especialização em Liderança e Gestão em Saúde</h2>
+            </div>
+        </header>
+
+        <!-- Menu de Navegação Fixo -->
+        <nav class="sticky top-0 bg-white/95 backdrop-blur-sm shadow-md z-40"> <!-- Z-index menor que o overlay -->
+            <div class="container mx-auto max-w-5xl px-4">
+                <div class="flex justify-center items-center space-x-6 md:space-x-10 h-16">
+                    <a href="#atividade1" class="text-sm md:text-base font-medium text-gray-600 hover:text-blue-600 transition-colors">Atividade 1</a>
+                    <a href="#atividade2" class="text-sm md:text-base font-medium text-gray-600 hover:text-blue-600 transition-colors">Atividade 2</a>
+                    <a href="#atividade3" class="text-sm md:text-base font-medium text-gray-600 hover:text-blue-600 transition-colors">Atividade 3</a>
+                    <a href="#atividade4" class="text-sm md:text-base font-medium text-gray-600 hover:text-blue-600 transition-colors">Atividade 4</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Conteúdo Principal -->
+        <main class="container mx-auto max-w-5xl p-4 md:p-8 space-y-10 md:space-y-12">
+
+            <!-- Seção: Atividade 1 -->
+            <section id="atividade1" class="bg-white p-6 md:p-10 rounded-2xl shadow-lg transition-all duration-300 hover:shadow-xl">
+                <span class="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full uppercase">Atividade 1</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mt-3">Adaptabilidade e os conceitos VUCA e BANI</h2>
+                <p class="text-sm text-gray-500 font-medium mt-1">Duração estimada: 40 minutos</p>
+
+                <p class="text-base md:text-lg mt-6">
+                    A adaptabilidade e a criatividade são pilares fundamentais para a liderança eficaz nas organizações do mundo atual. Líderes precisam estar preparados para ajustar rapidamente suas estratégias diante de mudanças imprevisíveis e inspirar equipes a encontrar soluções inovadoras em cenários desafiadores. Nesse contexto, os conceitos de VUCA e BANI ajudam a descrever as dinâmicas do ambiente global.
+                </p>
+
+                <!-- Vídeo Único -->
+                <div class="mt-8">
+                    <h4 class="text-lg font-medium text-center mb-4">Liderança em um mundo VUCA e BANI:</h4>
+                    <div class="video-container max-w-3xl mx-auto">
+                        <iframe 
+                            src="https://www.youtube.com/embed/U_m6lIUhH4Y" 
+                            title="YouTube video player: Liderança em um mundo VUCA e BANI" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Botão para Leitura Recomendada -->
+                <div class="mt-10 text-center md:text-left">
+                    <p class="text-base md:text-lg mb-4">Leitura recomendada:</p>
+                    <a href="https://drive.google.com/file/d/1C0kMLlP42WYnS-0YjQf9S4OxdvHAbbeZ/view?usp=sharing" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-block bg-blue-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-blue-700 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
+                        Acesse o Texto
+                    </a>
+                </div>
+
+                <!-- Accordion de Leituras Opcionais -->
+                <div class="mt-10 max-w-2xl mx-auto md:mx-0">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Aprofunde seu Conhecimento (Opcional):</h4>
+                    <div class="space-y-3" id="accordion-container">
+
+                        <!-- Item 1: VUCA -->
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <!-- Cabeçalho do Accordion (VUCA) -->
+                            <button type="button" class="accordion-header flex justify-between items-center w-full p-5 font-medium text-left text-gray-700 bg-gray-50 hover:bg-gray-100 transition-colors" data-target="accordion-body-1">
+                                <span class="text-base font-semibold text-blue-700">Artigos sobre VUCA</span>
+                                <svg class="w-5 h-5 shrink-0 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <!-- Conteúdo do Accordion (VUCA) -->
+                            <div id="accordion-body-1" class="accordion-body hidden p-5 border-t border-gray-200">
+                                <ul class="list-disc pl-5 space-y-3 text-gray-700">
+                                    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11011466/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 hover:underline">Volatility, Uncertainty, Complexity, and Ambiguity (VUCA) in Healthcare</a></li>
+                                    <li><a href="https://www.researchgate.net/publication/263926940_What_VUCA_really_means_for_you" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 hover:underline">What VUCA really means for you</a></li>
+                                    <li><a href="https://www.researchgate.net/publication/363640334_VUCA_THEORIES_CONCEPTS_AND_ITS_REMEDY" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 hover:underline">VUCA: Theories, Concepts and its Remedy</a></li>
+                                    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7439966/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 hover:underline">Managing VUCA: The human dynamics of agility</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Item 2: BANI -->
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <!-- Cabeçalho do Accordion (BANI) -->
+                            <button type="button" class="accordion-header flex justify-between items-center w-full p-5 font-medium text-left text-gray-700 bg-gray-50 hover:bg-gray-100 transition-colors" data-target="accordion-body-2">
+                                <span class="text-base font-semibold text-teal-700">Artigos sobre BANI</span>
+                                <svg class="w-5 h-5 shrink-0 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <!-- Conteúdo do Accordion (BANI) -->
+                            <div id="accordion-body-2" class="accordion-body hidden p-5 border-t border-gray-200">
+                                <ul class="list-disc pl-5 space-y-3 text-gray-700">
+                                    <li><a href="https://periodicos.ufjf.br/index.php/edufoco/article/download/e30055/29598/224276?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 hover:underline">“O novo profissional do mundo BANI”</a></li>
+                                    <li><a href="https://www.eelet.org.uk/index.php/journal/article/download/1429/1247/1544" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 hover:underline">Navigating the Bani Landscape for Organisational Success</a></li>
+                                    <li><a href="https://www.zf.uni-lj.si/images/zalozba/Sokratska_10_I/23_Salun_Maryna.pdf" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 hover:underline">Strategies for resilience in a dynamic world: from VUCA to BANI</a></li>
+                                    <li><a href="https://recipp.ipp.pt/entities/publication/f196682d-9d94-42fa-92d9-ff4437a035b4" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 hover:underline">Do Mundo VUCA ao Mundo BANI: impactos na gestão de empresas e na gestão de pessoas</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção: Atividade 2 -->
+            <section id="atividade2" class="bg-white p-6 md:p-10 rounded-2xl shadow-lg transition-all duration-300 hover:shadow-xl">
+                <span class="inline-block bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full uppercase">Atividade 2</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mt-3">Exercício: Aplicabilidade dos conceitos VUCA e BANI</h2>
+                <p class="text-sm text-gray-500 font-medium mt-1">Duração estimada: 20 minutos</p>
+
+                <p class="text-base md:text-lg mt-6">
+                    Faça o exercício constante no formulário a seguir para refletir sobre a aplicabilidade prática desses conceitos no seu dia a dia de gestão.
+                </p>
+
+                <!-- Botão para Formulário -->
+                <div class="mt-8 text-center">
+                    <a href="https://forms.gle/wm8dPJ9Ejis7vTfd7" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-block bg-green-600 text-white font-bold py-4 px-10 rounded-lg shadow-md hover:bg-green-700 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
+                        Acessar Formulário do Exercício
+                    </a>
+                </div>
+            </section>
+
+            <!-- Seção: Atividade 3 -->
+            <section id="atividade3" class="bg-white p-6 md:p-10 rounded-2xl shadow-lg transition-all duration-300 hover:shadow-xl">
+                <span class="inline-block bg-purple-100 text-purple-700 text-xs font-bold px-3 py-1 rounded-full uppercase">Atividade 3</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mt-3">Vídeo e Leitura: Inovação e desenvolvimento social</h2>
+                <p class="text-sm text-gray-500 font-medium mt-1">Duração estimada: 60 minutos</p>
+
+                <div class="prose prose-lg max-w-none mt-6 text-gray-800 space-y-5">              
+                    <h3 class="text-xl font-semibold text-gray-900 !mt-8 !mb-3">Inovação e desenvolvimento social</h3>
+                    <p>A inovação é um processo de criação ou aprimoramento que busca resolver problemas, atender a demandas ou gerar valor por meio de ideias, produtos, serviços ou modelos de negócios que transformam a maneira como algo é feito. No cenário contemporâneo, a inovação não se limita ao avanço tecnológico, ela permeia aspectos sociais, econômicos e culturais, gerando impacto em diversos níveis.</p>
+                    <p>Entre as diferentes formas de inovação, destaca-se atualmente a inovação incremental, radical e disruptiva, e quando pensamos no processo de liderança em instituições públicas devemos entender ainda os conceitos sobre a inovação social e a inovação frugal, cada uma com características e objetivos específicos.</p>
+
+                    <!-- FIGURA INTERATIVA FOI REMOVIDA -->
+
+                    <h4 class="text-lg font-semibold text-gray-900 !mt-6 !mb-3">O que é inovação?</h4>
+
+                    <!-- Vídeo sobre Inovação (Movido para cá) -->
+                    <div class="mt-8 mb-8">
+                        <div class="video-container max-w-3xl mx-auto">
+                            <iframe 
+                                src="https://www.youtube.com/embed/Y4Qe6WFuK2g" 
+                                title="YouTube video player: O que é inovação?" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <!-- Botão para Leitura Recomendada (Novo) -->
+                    <div class="!mt-8 text-center md:text-left">
+                        <p class="text-base md:text-lg mb-4">Leitura recomendada:</p>
+                       <a href="https://drive.google.com/file/d/1Mii4mVDCqOsb3iKOjjN6JW6aZ6sPLVF1/view?usp=drive_link" 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          class="inline-block bg-blue-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-blue-700 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
+                           Acesse o Texto
+                       </a>
+                   </div>
+                    
+                </div>
+            </section>
+
+            <!-- Seção: Atividade 4 (Nova) -->
+            <section id="atividade4" class="bg-white p-6 md:p-10 rounded-2xl shadow-lg transition-all duration-300 hover:shadow-xl">
+                <span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full uppercase">Atividade 4</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mt-3">Reflexão e Próximos Passos</h2>
+
+                <div class="prose prose-lg max-w-none mt-6 text-gray-800 space-y-5">
+                    <p class="text-lg font-semibold text-gray-900">
+                        Faça uma autoreflexão sobre os conceitos apresentados e a sua realidade, pense em possibilidades onde a criatividade e inovação podem ser aplicados.</p>
+                        Esta atividade é um exercício autodirigido e não é necessário registrá-la ou postá-la.
+
+                    <!-- Bloco de Destaque/Aviso -->
+                    <div class="!mt-8 bg-yellow-100 border-l-4 border-yellow-400 text-yellow-800 p-5 rounded-r-lg shadow-sm" role="alert">
+                        <p class="font-semibold">Próximos Passos</p>
+                        <p class="!mt-2">Nos próximos momentos presenciais iremos explorar uma metodologia para desenvolvimento de soluções criativas, o Design Thinking, e vamos utilizar exemplos práticos de como utilizá-la no contexto da saúde. Os temas trabalhados neste conteúdo EAD serão utilizados no próximo encontro presencial.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Rodapé -->
+        <footer class="text-center p-10 mt-12 border-t border-gray-200">
+            <p class="text-sm text-gray-500">
+                © 2025 - Escola de Saúde Pública de Florianópolis<br>
+                Curso de Especialização em Liderança e Gestão em Saúde
+            </p>
+        </footer>
+    
+    </div> <!-- Fim do #main-content -->
+
+
+    <!-- Scripts da Galeria (lightGallery) - Versão 2.7.1 -->
+
+    <!-- Script para funcionalidade do Accordion e da Galeria -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- LÓGICA DA SENHA ---
+            const passwordOverlay = document.getElementById('password-overlay');
+            const mainContent = document.getElementById('main-content');
+            const passwordInput = document.getElementById('password-input');
+            const loginButton = document.getElementById('login-button');
+            const errorMessage = document.getElementById('error-message');
+
+            const correctPassword = "esp2025";
+
+            const checkPassword = () => {
+                if (passwordInput.value === correctPassword) {
+                    // Senha correta
+                    passwordOverlay.classList.add('hidden');
+                    mainContent.classList.remove('hidden');
+                    // Inicializa os scripts do site (ex: accordion)
+                    initializeSiteScripts();
+                } else {
+                    // Senha incorreta
+                    errorMessage.classList.remove('hidden');
+                    passwordInput.value = "";
+                    passwordInput.focus();
+                }
+            };
+
+            loginButton.addEventListener('click', checkPassword);
+            
+            // Permite "Enter" para enviar
+            passwordInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    checkPassword();
+                }
+            });
+
+            // --- INICIALIZAÇÃO DOS SCRIPTS DO SITE ---
+            // Esta função só é chamada APÓS a senha correta ser inserida
+            const initializeSiteScripts = () => {
+                
+                // Script do Accordion (existente)
+                const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+                accordionHeaders.forEach(header => {
+                    header.addEventListener('click', () => {
+                        const targetId = header.getAttribute('data-target');
+                        const targetBody = document.getElementById(targetId);
+                        const icon = header.querySelector('svg');
+
+                        if (targetBody) {
+                            targetBody.classList.toggle('hidden');
+                        }
+                        if (icon) {
+                            icon.classList.toggle('rotate-180');
+                        }
+                    });
+                });
+
+                // SCRIPT DA GALERIA (se houver no futuro, vai aqui)
+                // ...
+            };
+
+        });
+    </script>
+
+</body>
+</html>
